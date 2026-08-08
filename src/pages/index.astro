@@ -1,0 +1,135 @@
+---
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ShieldCheck,
+} from "lucide-astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CTA from "../components/CTA.astro";
+import { faqs, services } from "../data/site";
+const affiliations = [
+  ["/ada.png", "American Dental Association"],
+  ["/cda.png", "Colorado Dental Association"],
+  ["/aapd.png", "American Academy of Pediatric Dentistry"],
+  ["/abpd.png", "American Board of Pediatric Dentistry"],
+];
+---
+
+<BaseLayout
+  ><section class="overflow-hidden bg-sky">
+    <div
+      class="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24"
+    >
+      <div>
+        <p class="font-bold uppercase tracking-[.16em] text-coral">
+          Pediatric dentistry in Aurora
+        </p><h1 class="mt-4 text-4xl font-extrabold leading-tight md:text-6xl">
+          Bright smiles.<br /><span class="text-coral">Brave kids.</span> Happy days.
+        </h1><p class="mt-5 max-w-xl text-lg leading-8 text-ink/75">
+          Gentle dental care designed around your child with warmth, wonder, and
+          lots of high-fives.
+        </p><div class="mt-8 flex flex-wrap gap-3">
+          <a
+            class="inline-flex items-center rounded-full bg-coral px-8 py-4 font-bold text-white hover:bg-[#eb7667]"
+            href="/contact"
+            >Book a first visit <ArrowRight class="ml-2" size={18} /></a
+          ><a
+            class="rounded-full border-2 border-ink bg-white px-8 py-4 font-bold hover:bg-sky"
+            href="/services">Explore our care</a
+          >
+        </div><p class="mt-7 flex items-center gap-2 text-sm font-semibold">
+          <CheckCircle2 size={18} class="text-coral" />New patients always
+          welcome
+        </p>
+      </div><div class="relative mx-auto w-full max-w-md">
+        <div class="absolute -inset-5 rounded-[3rem] bg-sunshine"></div><img
+          class="relative aspect-[4/5] w-full rounded-[2.5rem] object-contain shadow-soft"
+          src="/aurora-pediatric-dentistry.png"
+          alt="Illustration of a happy child smiling"
+        /><div
+          class="absolute -bottom-5 -left-5 rounded-2xl bg-white p-4 shadow-soft"
+        >
+          <span class="flex items-center gap-2 text-sm font-bold"
+            ><ShieldCheck class="text-coral" />Kid-first care</span
+          >
+        </div>
+      </div>
+    </div>
+  </section><section class="mx-auto max-w-6xl px-5 py-20">
+    <div class="mb-9 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-bold uppercase tracking-[.16em] text-coral">
+          What we do
+        </p><h2 class="mt-2 text-3xl font-extrabold">
+          Care made for growing grins.
+        </h2>
+      </div><a class="font-bold text-coral hover:underline" href="/services"
+        >See all services</a
+      >
+    </div><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        services.map(({ title, text, icon: Icon }) => (
+          <article class="rounded-3xl bg-white p-6 shadow-soft">
+            <>
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-mint text-ink">
+                <Icon />
+              </span>
+              <h3 class="mt-5 text-lg font-extrabold">{title}</h3>
+              <p class="mt-2 text-sm leading-6 text-ink/70">{text}</p>
+            </>
+          </article>
+        ))
+      }
+    </div>
+  </section><section class="bg-mint py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="text-center font-bold uppercase tracking-[.16em] text-coral">
+        Professional affiliations
+      </p><h2 class="mt-2 text-center text-3xl font-extrabold">
+        Trusted pediatric dental care.
+      </h2><div
+        class="mt-10 grid grid-cols-2 items-center gap-6 md:grid-cols-4"
+      >
+        {
+          affiliations.map(([src, alt]) => (
+            <div class="flex h-44 items-center justify-center rounded-3xl bg-white p-6 shadow-soft">
+              <img
+                src={src}
+                alt={alt}
+                class="max-h-full max-w-full object-contain"
+                loading="lazy"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section><section class="mx-auto max-w-6xl px-5 py-20">
+    <p class="text-center font-bold uppercase tracking-[.16em] text-coral">
+      Questions, answered
+    </p><h2 class="mt-2 text-center text-3xl font-extrabold">
+      Let's make it easy.
+    </h2><div
+      class="mx-auto mt-10 max-w-3xl divide-y divide-ink/10 rounded-3xl bg-white px-6 shadow-soft"
+    >
+      {
+        faqs.map((item) => (
+          <details class="group py-5">
+            <>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">
+                <>
+                  <span>{item.q}</span>
+                  <ChevronDown class="shrink-0 transition-transform group-open:rotate-180" />
+                </>
+              </summary>
+              <p class="mt-3 max-w-2xl text-sm leading-6 text-ink/70">
+                {item.a}
+              </p>
+            </>
+          </details>
+        ))
+      }
+    </div>
+  </section><CTA /></BaseLayout
+>

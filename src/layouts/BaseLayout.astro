@@ -1,0 +1,54 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+import { site } from "../data/site";
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Aurora Pediatric Dentistry | Pediatric Dentist in Aurora",
+  description = "Gentle, joyful pediatric dental care for Aurora kids.",
+} = Astro.props;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: "Aurora Pediatric Dentistry",
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "5657 S Himalaya St #200",
+    addressLocality: "Aurora",
+    addressRegion: "CO",
+    postalCode: "80015",
+    addressCountry: "US",
+  },
+  openingHours: "Mo 08:00-15:30, Tu 07:30-15:30, Th 08:00-15:30, Fr 07:30-15:30, Sa 08:00-12:00",
+  medicalSpecialty: "Pediatric",
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head
+    ><meta charset="UTF-8" /><meta
+      name="viewport"
+      content="width=device-width"
+    /><title>{title}</title><meta
+      name="description"
+      content={description}
+    /><meta property="og:type" content="website" /><meta
+      property="og:site_name"
+      content={site.name}
+    /><meta property="og:title" content={title} /><meta
+      property="og:description"
+      content={description}
+    /><script
+      type="application/ld+json"
+      set:html={JSON.stringify(schema)}
+    /></head
+  ><body><Header /><main><slot /></main><Footer /></body>
+</html>
